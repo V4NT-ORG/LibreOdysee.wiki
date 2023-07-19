@@ -1,0 +1,96 @@
+The more hosted instances of LibreOdysee we have, the better load will be balanced between them all, leading to a better experience for everyone.
+
+Pre-requisites
+- Server or an always-on computer
+- Fast internet connection
+
+### Dependencies
+
+LibreOdysee is deployed using Docker. Docker containerizes the app for a more convenient and secure deployment.
+
+### Install Docker
+If you don't have Docker already, follow the [official documentation](https://docs.docker.com/engine/install/) to install the engine.
+
+### Alternative: Use the pre-built Docker image
+⚠️ I will not provide a Docker image, But if someone wants to maintain it. you have to be a trusted community member first.
+
+### Clone the repo
+1. Find a directory to put LibreOdysee's source code.
+2. Clone the repo with git clone https://github.com/WhateverItWorks/LibreOdysee.git.
+
+### Setup Docker Compose
+LibreOdysee provides an example docker-compose file in docker-compose.yml. This defines the setup for the container.
+
+- Modify ports if needed.
+- Usually you want to edit the ```ports:``` section to meet your needs, especially if you're using a reverse proxy, like nginx. Try replacing the - ```80:8080``` part with - ```host:port:8080```.
+- Modify ```environment```: to fit your setup.
+
+### Build and deploy
+In the same directory as the ```docker-compose.yml``` file, run ```docker compose up -d --build``` to run the container in the background as a daemon (```-d```) and compile it (```--build```).
+
+### Optional: Place a reverse proxy in front of it
+Reverse proxies are especially useful if you want to run multiple services on your machine. ```nginx``` is recommended.
+
+### Install nginx
+You can install it for your operating system according to the [official documentation](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/).
+
+### Setup the config file
+
+Depending on your operating system, this path may differ, but usually configs are stored in /etc/nginx/sites-enabled. Navigate to this directory and create a new file called <domain>.conf.
+
+In this file, put the following:
+```
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+
+    server_name watch.whateveritworks.org;
+
+    add_header strict_sni on;
+    add_header strict_sni_header on;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header Content-Security-Policy upgrade-insecure-requests;
+    add_header X-XSS-Protection "1; mode=block";
+    add_header X-Frame-Options "DENY";
+    add_header Clear-Site-Data "cookies";
+    add_header X-Content-Type-Options nosniff;
+    add_header Referrer-Policy "strict-origin";
+    add_header Permissions-Policy "geolocation=(),midi=(),sync-xhr=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()";
+    resolver 1.1.1.1;
+
+    ssl_certificate /etc/letsencrypt/live/watch.whateveritworks.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/watch.whateveritworks.org/privkey.pem;
+    ssl_trusted_certificate /etc/letsencrypt/live/watch.whateveritworks.org/chain.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    ssl_stapling on;
+    ssl_stapling_verify on;
+
+    access_log /dev/null;
+    error_log /dev/null;
+
+        location / {
+                proxy_set_header X-Forwarded-For $remote_addr;
+                proxy_pass http://localhost:3245;
+        }
+
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name watch.whateveritworks.org;
+    return 301 https://watch.whateveritworks.org$request_uri;
+}
+
+```
+
+```$remote_addr``` Is passed to the app via ```X-Forwarded-For``` to enforce the anti-scraping ratelimit properly. If you remove this block, it may block access globally if your instance is abused.
+
+### Reload
+Run ```nginx -t``` to test your config. If all is ok, it should print the following:
+```
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+```
+If there are no issues, reload using ```nginx -s``` reload.
