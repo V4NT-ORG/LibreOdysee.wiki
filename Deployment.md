@@ -17,6 +17,9 @@ If you don't have Docker already, follow the [official documentation](https://do
 ### Clone the repo
 1. Find a directory to put LibreOdysee's source code.
 2. Clone the repo with git clone https://github.com/WhateverItWorks/LibreOdysee.git.
+3. Create a folder that's called ```data```. Example: ```mkdir data```
+4. Copy the ```config.example.yml``` to ```data/config.yml``` with ```cp config.example.yml data/config.yml```
+5. Now edit to your desired settings ```nano data/config.yml```.
 
 ### Setup Docker Compose
 LibreOdysee provides an example docker-compose file in docker-compose.yml. This defines the setup for the container.
