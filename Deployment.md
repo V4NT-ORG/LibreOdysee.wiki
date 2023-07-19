@@ -22,7 +22,7 @@ If you don't have Docker already, follow the [official documentation](https://do
 LibreOdysee provides an example docker-compose file in docker-compose.yml. This defines the setup for the container.
 
 - Modify ports if needed.
-- Usually you want to edit the ```ports:``` section to meet your needs, especially if you're using a reverse proxy, like nginx. Try replacing the - ```80:8080``` part with - ```host:port:8080```.
+- Usually you want to edit the ```ports:``` section to meet your needs, especially if you're using a reverse proxy, like nginx. Try replacing the - ```3245:3000``` part with - ```127.0.0.1:3245:3000```.
 - Modify ```environment```: to fit your setup.
 
 ### Build and deploy
