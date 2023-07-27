@@ -4,7 +4,7 @@ Open an issue to have your instance listed here!
 
 ⭐ Instances with a star don't collect data, don't use Cloudflare, support livestreams, and proxy videos.
 
-### Clearnet
+### Clearnet Instances
 
 | URL                                                             | Country      | Provider         | Privacy               | Livestreams | Proxy | Notes |
 | :-------------------------------------------------------------- | :----------- | :--------------- | :-------------------- | :---------- | :---- | :---- |
@@ -22,7 +22,8 @@ Open an issue to have your instance listed here!
 | [lbry.ooguy.com](https://lbry.ooguy.com)                        | 🇸🇰 SK        | STARK INDUSTRIES | ✅ Data not collected | ❌️ | ❌️ |  |
 | [lbry.ramondia.net](https://lbry.ramondia.net/)		          | 🇩🇪 DE	       | Hetzner	      | ✅ Data not collected | ✅ | ✅ |  |
 
-### Tor
+### Darknet Instances
+### TOR
 
 | URL | Privacy               | Live streams | Notes |
 | :-- | :-------------------- | :----------- | :---- |
@@ -37,3 +38,5 @@ Open an issue to have your instance listed here!
 | URL | Privacy               | Live streams | Notes |
 | :-- | :-------------------- | :----------- | :---- |
 | ⭐ [pjsf7uucpqf2crcmfo3nvwdmjhirxxjfyuvibdfp5x3af2ghqnaa.b32.i2p](http://pjsf7uucpqf2crcmfo3nvwdmjhirxxjfyuvibdfp5x3af2ghqnaa.b32.i2p/) | ✅ Data not collected | ✅️ | lbry.eu.projectsegfau.lt on I2P |
+
+### LOKINET
