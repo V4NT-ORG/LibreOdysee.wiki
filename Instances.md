@@ -20,7 +20,6 @@ Open an issue to have your instance listed here!
 | [lbry.slipfox.xyz](https://lbry.slipfox.xyz)                    | 🇺🇸 US        | Hetzner          | ✅ Data not collected | ❌️ | ❌️ |  |
 | [lbry.mywire.org](https://lbry.mywire.org)                      | 🇷🇺 RU        | justhost.ru      | ✅ Data not collected | ❌️ | ❌️ |  |
 | [lbry.ooguy.com](https://lbry.ooguy.com)                        | 🇸🇰 SK        | STARK INDUSTRIES | ✅ Data not collected | ❌️ | ❌️ |  |
-| [lbn.frail.duckdns.org](https://lbn.frail.duckdns.org/)         | 🇧🇷 BR        | WSNET TELECOM    | ✅ Data not collected | ✅️ | ❌️ |  |
 | [lbry.ramondia.net](https://lbry.ramondia.net/)		          | 🇩🇪 DE	       | Hetzner	      | ✅ Data not collected | ✅ | ✅ |  |
 
 ### Tor
