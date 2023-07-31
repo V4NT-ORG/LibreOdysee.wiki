@@ -8,7 +8,7 @@ Open an issue to have your instance listed here!
 
 | URL                                                             | Country      | Provider         | Privacy               | Livestreams | Proxy | Notes |
 | :-------------------------------------------------------------- | :----------- | :--------------- | :-------------------- | :---------- | :---- | :---- |
-| ⭐ [watch.whateveritworks.org](https://watch.whateveritworks.org) (Official)  | Germany      | Hetzner | ✅ Data not collected | ✅️ | ✅️ | 
+| [watch.whateveritworks.org](https://watch.whateveritworks.org) (Official)  | Germany      | Hetzner | ✅ Data not collected | ✅️ | ✅️ | 
 | [odysee.076.ne.jp](https://odysee.076.ne.jp)                    | 🇯🇵 JP        | GMOグローバルサイン | ✅ Data not collected | ✅️ | ❌️ | [Edited theme](https://git.076.ne.jp/TechnicalSuwako/Librarian-mod) |
 | [librarian.pussthecat.org](https://librarian.pussthecat.org/)   | 🇩🇪 DE        | Hetzner          | ⚠️ Data collected     | ✅️ | ✅️ |  |
 | [lbry.projectsegfau.lt](https://lbry.projectsegfau.lt/)         | 🇱🇺 LU, 🇺🇸 US, 🇮🇳 IN | See below | ✅ Data not collected | ✅️ | -  |  |
